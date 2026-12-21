@@ -531,10 +531,26 @@ function AppShell({
               </span>
             </div>
             <div className="foot-actions">
-              <button className="quiet" type="button" disabled={busy} onClick={onSwitchRole}>
+              <button
+                className="quiet"
+                type="button"
+                disabled={busy}
+                onClick={() => {
+                  setMenu(false);
+                  onSwitchRole();
+                }}
+              >
                 {owner ? "Client view" : "Operator view"}
               </button>
-              <button className="quiet" type="button" disabled={busy} onClick={onReset}>
+              <button
+                className="quiet"
+                type="button"
+                disabled={busy}
+                onClick={() => {
+                  setMenu(false);
+                  onReset();
+                }}
+              >
                 Reset
               </button>
             </div>
@@ -551,6 +567,12 @@ function AppShell({
             </div>
           </div>
         </aside>
+        <button
+          type="button"
+          className="menu-backdrop"
+          aria-label="Close menu"
+          onClick={() => setMenu(false)}
+        />
         <main className="stage dash-stage">
           <div className="appbar">
             <button className="menu-btn" type="button" aria-label={menu ? "Close menu" : "Menu"} aria-expanded={menu} onClick={() => setMenu((open) => !open)}>
